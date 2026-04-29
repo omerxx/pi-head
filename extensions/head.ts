@@ -140,10 +140,20 @@ export default function headExtension(pi: ExtensionAPI) {
 				return;
 			}
 
-			await ctx.ui.custom<void>((tui, theme, _keybindings, done) => {
-				const container = new HeadViewer(found.text, found.entryId, tui, theme, () => done(undefined));
-				return container;
-			});
+			await ctx.ui.custom<void>(
+				(tui, theme, _keybindings, done) => {
+					const container = new HeadViewer(found.text, found.entryId, tui, theme, () => done(undefined));
+					return container;
+				},
+				{
+					overlay: true,
+					overlayOptions: {
+						anchor: "top-left",
+						width: "100%",
+						maxHeight: "100%",
+					},
+				},
+			);
 		},
 	});
 }

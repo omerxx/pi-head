@@ -1,24 +1,32 @@
 # pi-head
 
-A small [Pi](https://pi.dev) package that adds `/head`: a keyboard-scrollable viewer for the latest assistant response, opened from the first line.
+`pi-head` is a small [Pi](https://pi.dev) package that adds `/head`: a keyboard-scrollable viewer for the latest assistant response, opened from its first line.
 
-This is useful when an assistant response is long and you want to jump back to its beginning without using tmux history mode.
+Use it when an assistant response is long and you want to jump back to the beginning without entering tmux copy/history mode.
+
+## Features
+
+- Adds the `/head` slash command.
+- Finds the latest assistant text response on the active session branch.
+- Opens that response in a full-screen Pi TUI viewer starting at line 1.
+- Supports keyboard scrolling, paging, top/bottom jumps, and quick close.
+- Installs as a normal Pi package from GitHub.
 
 ## Install
 
-From GitHub:
+Install directly from GitHub:
 
 ```bash
-pi install git:github.com/<user>/pi-head
+pi install git:github.com/omerxx/pi-head
 ```
 
-Or with an HTTPS URL:
+Or install with the HTTPS URL:
 
 ```bash
-pi install https://github.com/<user>/pi-head
+pi install https://github.com/omerxx/pi-head
 ```
 
-After installing, reload Pi:
+Reload Pi after installing:
 
 ```text
 /reload
@@ -26,15 +34,15 @@ After installing, reload Pi:
 
 ## Usage
 
-Inside Pi:
+Inside Pi, run:
 
 ```text
 /head
 ```
 
-The viewer opens on the latest assistant text response, starting at line 1.
+The viewer opens on the latest assistant text response, starting at the first line.
 
-### Keys
+## Keyboard controls
 
 | Key | Action |
 | --- | --- |
@@ -46,6 +54,65 @@ The viewer opens on the latest assistant text response, starting at line 1.
 | `G` | Jump to bottom |
 | `q`, `Esc` | Close |
 
+## Update
+
+Update installed Pi packages:
+
+```bash
+pi update --extensions
+```
+
+Or update only this package:
+
+```bash
+pi update git:github.com/omerxx/pi-head
+```
+
+Then reload Pi:
+
+```text
+/reload
+```
+
+## Uninstall
+
+```bash
+pi remove git:github.com/omerxx/pi-head
+```
+
+Then reload Pi:
+
+```text
+/reload
+```
+
+## Local development
+
+Clone the repo:
+
+```bash
+git clone https://github.com/omerxx/pi-head.git
+cd pi-head
+```
+
+Install from a local checkout while testing:
+
+```bash
+pi install /absolute/path/to/pi-head
+```
+
+Or load for a single run without installing:
+
+```bash
+pi -e /absolute/path/to/pi-head
+```
+
+Package dry run:
+
+```bash
+npm pack --dry-run
+```
+
 ## Package layout
 
 ```text
@@ -55,7 +122,7 @@ pi-head/
     head.ts
 ```
 
-The `package.json` contains a Pi manifest:
+`package.json` declares the Pi extension manifest:
 
 ```json
 {
@@ -65,19 +132,9 @@ The `package.json` contains a Pi manifest:
 }
 ```
 
-## Development
+## Notes
 
-Install from a local checkout while testing:
-
-```bash
-pi install /absolute/path/to/pi-head
-```
-
-Or load for a single run:
-
-```bash
-pi -e /absolute/path/to/pi-head
-```
+If you previously copied `head.ts` into `~/.pi/agent/extensions/`, remove that standalone file after installing this package to avoid duplicate `/head` command registrations.
 
 ## License
 

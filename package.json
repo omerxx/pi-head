@@ -11,6 +11,14 @@
   ],
   "license": "MIT",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/omerxx/pi-head.git"
+  },
+  "homepage": "https://github.com/omerxx/pi-head#readme",
+  "bugs": {
+    "url": "https://github.com/omerxx/pi-head/issues"
+  },
   "files": [
     "extensions",
     "README.md",
